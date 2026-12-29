@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 模型价格大全 · 一站式比价</title>
+  <meta name="description" content="收录全球主流 AI 大模型 API 价格，支持按输入 / 输出价格排序、按厂商与类型筛选，美元与人民币一键切换。" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-logo">AI</span>
+        <span>
+          <strong>模型价格大全</strong>
+          <small>AI Model Pricing Directory</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="segmented" id="currencyToggle" role="group" aria-label="货币切换">
+          <button type="button" data-currency="USD" class="is-active">USD</button>
+          <button type="button" data-currency="CNY">CNY</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>收录所有 AI 模型的<span class="grad">价格信息</span></h1>
+      <p class="hero-sub">
+        对比 OpenAI、Anthropic、Google、DeepSeek、通义千问、Kimi 等主流模型 API 的输入 / 输出价格、缓存价格与上下文窗口。
+        价格单位：每 100 万 tokens。<span class="updated" id="updatedAt"></span>
+      </p>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜索模型或厂商，例如 GPT-5、DeepSeek、Claude…" autocomplete="off" />
+      </div>
+      <div class="chips" id="categoryChips" role="group" aria-label="模型类型筛选"></div>
+      <div class="selects">
+        <label class="select-field">
+          <span>厂商</span>
+          <select id="providerSelect"><option value="all">全部厂商</option></select>
+        </label>
+        <label class="select-field">
+          <span>排序</span>
+          <select id="sortSelect">
+            <option value="input-asc">输入价格：低 → 高</option>
+            <option value="input-desc">输入价格：高 → 低</option>
+            <option value="output-asc">输出价格：低 → 高</option>
+            <option value="output-desc">输出价格：高 → 低</option>
+            <option value="context-desc">上下文窗口：大 → 小</option>
+            <option value="name-asc">模型名称</option>
+            <option value="provider-asc">厂商名称</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <span id="resultCount" class="muted"></span>
+        <span class="muted legend">🟦 价格条为该价格在全部模型中的相对高低</span>
+      </div>
+      <div class="table-scroll">
+        <table class="price-table" id="priceTable">
+          <thead>
+            <tr>
+              <th class="col-model">模型</th>
+              <th class="col-num">输入 / 1M</th>
+              <th class="col-num">输出 / 1M</th>
+              <th class="col-num hide-sm">缓存输入</th>
+              <th class="col-num hide-sm">上下文</th>
+              <th class="col-note hide-md">备注</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="emptyState" hidden>没有匹配的模型，试试换个关键词。</p>
+    </section>
+
+    <section class="faq">
+      <h2>价格说明</h2>
+      <ul>
+        <li><strong>输入 / 输出价格</strong>：按每 100 万 tokens 计费，取自各厂商公开定价页。</li>
+        <li><strong>缓存输入</strong>：命中上下文缓存时的输入单价，通常为原价的 10%～25%。</li>
+        <li><strong>上下文窗口</strong>：单次请求可容纳的最大 tokens 数，部分模型超长区间会加价。</li>
+        <li><strong>开源权重模型</strong>：价格随托管平台浮动，表中标注为第三方托管参考价。</li>
+        <li>人民币价格为按 1 美元 = 7.2 元换算的近似值，实际以厂商结算价为准。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>数据整理自各厂商官方定价页，仅供对比参考，最终价格请以官方公布为准。</p>
+      <p class="muted">更新时间：<span id="updatedAt2"></span></p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
